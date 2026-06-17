@@ -17,7 +17,9 @@
       <button
         class="btn btn-ghost btn-sm"
         style="margin-top:.6rem; width:100%;"
-        onclick='openModal({{ entry.board_initial | tojson }}, {{ entry.board_solved | tojson }})'
+        data-initial="{{ entry.board_initial | tojson | e }}"
+        data-solved="{{ entry.board_solved | tojson | e }}"
+        onclick="openModal(JSON.parse(this.dataset.initial), JSON.parse(this.dataset.solved))"
       >
         Показать доску
       </button>
